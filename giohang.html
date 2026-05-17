@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hẻm Chill - Giỏ hàng</title>
+    <style>
+        :root {
+            --primary-color: #ff6f91;
+            --bg-color: #f8f9fa;
+            --text-color: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .cart-container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-info b {
+            font-size: 1.1em;
+            display: block;
+        }
+
+        .item-info span {
+            font-size: 0.9em;
+            color: #636e72;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #ff7675;
+            cursor: pointer;
+            font-size: 0.8em;
+            margin-left: 15px;
+        }
+
+        .cart-footer {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        #tongtien {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-order:hover {
+            background: #ff4f7a;
+            transform: translateY(-2px);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #b2bec3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="cart-container">
+    <h2>🛒 Giỏ hàng của bạn</h2>
+    <div id="giohang"></div>
+    
+    <div class="cart-footer">
+        <h3 id="tongtien">Tổng: 0đ</h3>
+        <button class="btn-order" onclick="datHang()">XÁC NHẬN ĐẶT HÀNG</button>
+    </div>
+</div>
+
+<script>
+function renderGioHang() {
+    let gioHang = JSON.parse(localStorage.getItem("gioHang")) || [];
+    let container = document.getElementById("giohang");
+    let html = "";
+    let tong = 0;
+
+    if (gioHang.length === 0) {
+        container.innerHTML = '<div class="empty-cart">Giỏ hàng đang trống...</div>';
+        document.getElementById("tongtien").innerText = "Tổng: 0đ";
+        return;
+    }
+
+    gioHang.forEach((sp, index) => {
+        html += `
+            <div class="cart-item">
+                <div class="item-info">
+                    <b>${sp.mon} (${sp.size})</b>
+                    <span>Số lượng: ${sp.soluong} | Ghi chú: ${sp.note || 'Không có'}</span>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <div class="item-price">${sp.tong.toLocaleString()}đ</div>
+                    <button class="remove-btn" onclick="xoaSp(${index})">✖ Xóa</button>
+                </div>
+            </div>
+        `;
+        tong += sp.tong;
+    });
+
+    container.innerHTML = html;
+    document.getElementById("tongtien").innerText = "Tổng: " + tong.toLocaleString() + "đ";
+}
+
+function xoaSp(index) {
+    let gioHang = JSON.parse(localStorage.getItem("gioHang")) || [];
+    gioHang.splice(index, 1);
+    localStorage.setItem("gioHang", JSON.stringify(gioHang));
+    renderGioHang();
+}
+
+function datHang() {
+    let gioHang = JSON.parse(localStorage.getItem("gioHang")) || [];
+    if(gioHang.length === 0) return alert("Giỏ hàng trống!");
+    
+    alert("Cảm ơn bạn! Đơn hàng đã được ghi nhận.");
+    localStorage.removeItem("gioHang");
+    renderGioHang();
+}
+
+// Khởi tạo lần đầu
+renderGioHang();
+</script>
+
+</body>
+</html>

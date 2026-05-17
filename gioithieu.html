@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cafe Hẻm Chill</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+  font-family:'Poppins',sans-serif;
+}
+
+/* HEADER CHUẨN GIỐNG BAOCAOLTW */
+header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px 20px;  
+  background: #fec1cf;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  justify-content: space-between;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.logo-img {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* MENU & NAVIGATION */
+nav ul.menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+nav ul li {
+  position: relative;
+  margin-left: 10px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: 8px;
+  display: block;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  background: #ed7e98;
+  color: #f7f7f7;
+}
+
+/* SUBMENU (DROPDOWN) */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  background: white;
+  list-style: none;
+  z-index: 1001;
+  padding: 10px 0;
+  min-width: 200px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  border-radius: 0 0 8px 8px;
+}
+
+.submenu li a {
+  padding: 10px 20px;
+  text-align: left;
+  border-radius: 0;
+}
+
+.dropdown:hover .submenu {
+  display: block;
+}
+
+/* BANNER */
+.banner {
+  background: url('ANH/anhlienhe.jpg');
+  height:400px;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  padding:50px;
+  color:white;
+}
+
+.banner h2 {
+  font-size:40px;
+  max-width:500px;
+}
+
+/* SECTION */
+.section {
+  display:flex;
+  height:350px;
+}
+
+.left, .right {
+  flex:1;
+}
+
+/* overlay */
+.overlay-red {
+  background:lightgreen;
+  color:white;
+  padding:50px;
+}
+
+.overlay-yellow {
+  background:lightpink;
+  color:white;
+  padding:50px;
+}
+
+.overlay-brown {
+  background:lightblue;
+  color:white;
+  padding:50px;
+}
+
+.section img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* TEXT */
+h2 {margin-bottom:15px;}
+p {line-height:1.6;}
+
+/* BUTTON */
+.btn {
+  display:inline-block;
+  margin-top:20px;
+  padding:10px 20px;
+  border:1px solid white;
+  color:white;
+  cursor:pointer;
+}
+
+/* CONTENT */
+#content {
+  padding:50px;
+}
+/* CSS CĂN BẢN - Reset */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Font sạch, chuyên nghiệp */
+    background-color: #fff; /* Màu nền trắng */
+    color: #333; /* Màu chữ mặc định */
+}
+
+/* --- CSS CHO BANNER MỜ TRÊN CÙNG --- */
+.top-banner-container {
+    position: relative;
+    width: 100%;
+    height: 180px; /* Chiều cao phần mờ */
+    overflow: hidden;
+}
+
+.banner-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* THAY LINK ẢNH LY CÀ PHÊ THẬT VÀO ĐÂY */
+    background-image: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1500');
+    background-size: cover;
+    background-position: center;
+}
+
+.blur-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* HIỆU ỨNG MỜ VÀ LỚP PHỦ MÀU NHẸ */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px); /* Safari support */
+    background-color: rgba(255, 255, 255, 0.4); 
+}
+
+/* --- BỐ CỤC CHÍNH 2 CỘT --- */
+.main-content-container {
+    max-width: 1200px; /* Độ rộng tối đa để cân đối */
+    margin: 60px auto; /* Căn giữa và cách banner trên */
+    padding: 0 40px; /* Padding hai bên cho thoáng */
+}
+
+.story-layout {
+    display: flex;
+    gap: 60px; /* Khoảng cách giữa 2 cột */
+    align-items: flex-start; /* Căn lề trên */
+}
+
+/* --- CỘT VĂN BẢN (BÊN TRÁI) --- */
+.text-column {
+    flex: 3; /* Chiếm phần lớn chiều rộng (khoảng 60-70%) */
+}
+
+/* Tiêu đề chính, màu nâu đậm, in hoa */
+.main-title {
+    color: #4a2c2a; 
+    font-size: 40px;
+    font-weight: bold;
+    margin: 0 0 10px 0; /* Khoảng cách dưới */
+    letter-spacing: 1px;
+}
+
+/* Tiêu đề phụ, màu nhạt hơn, in hoa */
+.sub-title {
+    color: #777;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0 0 35px 0; /* Khoảng cách dưới */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Văn bản thân, dễ đọc */
+.description-text p {
+    font-size: 16px;
+    line-height: 1.5; 
+    color: #333;
+    margin-bottom: 10px; 
+}
+
+p {
+  font-size:16px;
+  line-height:1.5;
+  margin:10px 0;
+}
+/* Dòng cuối cùng in đậm */
+.final-line {
+    font-size: 17px;
+    color: #000; /* Đậm hơn một chút */
+    margin-top: 30px;
+}
+
+/* --- CỘT HÌNH ẢNH (BÊN PHẢI) --- */
+.image-column {
+    flex: 2; /* Chiếm phần còn lại (khoảng 30-40%) */
+    display: flex;
+    flex-direction: column; /* Xếp chồng ảnh */
+    gap: 30px; /* Khoảng cách giữa 2 ảnh */
+}
+
+/* Container cho mỗi ảnh */
+.image-box {
+    position: relative; /* Để overlay và title định vị theo nó */
+    border-radius: 10px; /* Bo góc nhẹ */
+    overflow: hidden; /* Cắt phần thừa */
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1); /* Bóng đổ cho ảnh nổi bật */
+}
+
+/* CSS cho ảnh thật */
+.story-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Lớp phủ tối mờ cho chữ màu trắng nổi bật */
+.image-overlay-gradient {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%; /* Phủ một phần dưới */
+    background-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+}
+
+/* Tiêu đề trên mỗi ảnh, màu trắng, in hoa */
+.image-title {
+    position: absolute;
+    bottom: 30px; /* Căn cách lề dưới */
+    left: 30px; /* Căn cách lề trái */
+    color: #fff;
+    font-size: 32px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8); /* Bóng đổ cho chữ */
+    z-index: 2; /* Nằm trên lớp overlay-gradient */
+}
+
+/* --- RESPONSIVE --- */
+/* Căn chỉnh cho màn hình nhỏ hơn (như máy tính bảng) */
+@media (max-width: 992px) {
+    .main-content-container {
+        padding: 0 20px;
+    }
+    .story-layout {
+        gap: 40px;
+    }
+}
+
+/* Căn chỉnh cho màn hình điện thoại */
+@media (max-width: 768px) {
+    .story-layout {
+        flex-direction: column; /* Chuyển sang 1 cột */
+    }
+    .text-column, .image-column {
+        flex: 1; /* Chia đều chiều rộng */
+        width: 100%;
+    }
+    .main-title {
+        font-size: 32px;
+    }
+    .image-title {
+        font-size: 24px;
+        bottom: 20px;
+        left: 20px;
+    }
+}
+/* FOOTER */
+footer {
+  background:#ff4f7a;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+ /*Footer chạy chữ*/
+.footer-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.footer-marquee p {
+  display: inline-block;
+  padding-left: 100%;
+  animation: chạy-chữ 12s linear infinite;
+}
+
+@keyframes chạy-chữ {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+</style>
+
+</head>
+
+<body>
+<header>
+  <div class="logo">
+    <img src="ANH/logo1.png" class="logo-img">
+    <span>Hẻm Chill Café</span>
+  </div>
+
+  <nav>
+    <ul class="menu">
+      <li><a href="BAOCAOLTW.html#home">Trang chủ</a></li>
+
+      <li class="dropdown">
+        <a href="BAOCAOLTW.html#menu">Thực đơn</a>
+        <ul class="submenu">
+          <li><a href="BAOCAOLTW.html#coffee">Cà phê</a></li>
+          <li><a href="BAOCAOLTW.html#milktea">Trà sữa</a></li>
+          <li><a href="BAOCAOLTW.html#sinhto">Sinh tố</a></li>
+          <li><a href="BAOCAOLTW.html#suachua">Sữa chua</a></li>
+          <li><a href="BAOCAOLTW.html#daxay">Sữa chua đá xay</a></li>
+          <li><a href="BAOCAOLTW.html#trahoaqua">Trà hoa quả</a></li>
+          <li><a href="BAOCAOLTW.html#hottrend">Món hot trend</a></li>
+          <li><a href="BAOCAOLTW.html#donong">Đồ uống nóng</a></li>
+          <li><a href="BAOCAOLTW.html#doan">Đồ ăn</a></li>
+          <li><a href="BAOCAOLTW.html#topping">Topping</a></li>
+        </ul>
+      </li>
+
+      <li><a href="javascript:void(0)" onclick="loadHome()">Giới thiệu</a></li>
+      <li><a href="javascript:void(0)" onclick="goToPage('delivery')">Giao hàng</a></li>
+      <li><a href="javascript:void(0)" onclick="goToPage('contact')">Liên hệ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div id="content"></div>
+
+<footer>
+  <div class="footer-marquee">
+    <p>© 2026 Hẻm Chill Café - Không gian chill, đồ uống chất lượng, phục vụ tận tâm 💖 Giảm 10% cho đơn đầu tiên | ☎️ 1800 8386 | 📍 Hà Nội</p>
+  </div>
+</footer>
+
+<script>
+
+/* LOAD HOME */
+function loadHome(){
+  document.getElementById("content").innerHTML = `
+
+  <div class="banner">
+    <h2>Không gian chill giữa lòng thành phố</h2>
+  </div>
+
+  <div class="section">
+    <div class="left overlay-red">
+      <h2>NGUỒN GỐC</h2>
+      <p>CÂU CHUYỆN NÀY LÀ CỦA CHÚNG MÌNH</p>
+
+      <p>Cafe Hẻm Chill được thành lập vào năm 2006, bắt nguồn từ tình yêu dành cho những thức uống  
+ và không gian thư giãn. Ngay từ những ngày đầu tiên, mục tiêu của chúng mình là có thể phục
+ vụ và góp phần phát triển cộng đồng bằng cách siết chặt thêm sự kết nối và sự gắn bó giữa người với người..</p>
+      <div class="btn" onclick="nguonGoc()">Xem chi tiết</div>
+    </div>
+    <div class="right">
+      <img src="ANH/trangchu2.png">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="left">
+      <img src="ANH/trangchu3.png">
+    </div>
+    <div class="right overlay-yellow">
+      <h2>DỊCH VỤ</h2>
+      <p>DỊCH VỤ NÀY LÀ CỦA CHÚNG MÌNH</p>
+
+      <p>Cafe Hẻm chill là không gian của chúng mình nên mọi thứ ở đây đều vì sự thoải mái của chúng mình. 
+      Đừng giữ trong lòng, hãy chia sẻ với chúng mình điều bạn mong muốn để cùng nhau giúp Cafe Hẻm Chill 
+      trở nên tuyệt vời hơn.</p>
+      <div class="btn" onclick="dichVu()">Xem chi tiết</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="left overlay-brown">
+      <h2>NGHỀ NGHIỆP</h2>
+      <p>CƠ HỘI NÀY LÀ CỦA CHÚNG MÌNH</p>
+
+      <p>Là điểm hội tụ của cộng đồng, Cafe Hẻm Chill luôn tìm kiếm những thành viên mới 
+      với mong muốn không ngừng hoàn thiện một không gian dành cho tất cả mọi người. 
+      Chúng mình luôn chào đón bạn trở thành một phần của Cafe Hẻm Chill để cùng nhau siết chặt thêm 
+      những kết nối và sự gắn bó giữa người với người.</p>
+      <div class="btn" onclick="ngheNghiep()">Xem chi tiết</div>
+    </div>
+    <div class="right">
+      <img src="ANH/trangchu4.png">
+    </div>
+  </div>
+
+  `;
+}
+
+/* HOME */
+function home(){
+  history.pushState({page:"home"}, "", "");
+  loadHome();
+}
+
+/* NGUỒN GỐC */
+function nguonGoc(){
+  history.pushState({page:"nguonGoc"}, "", "");
+
+  document.getElementById("content").innerHTML = `
+    <div class="top-banner-container">
+        <div class="banner-background"></div>
+        <div class="blur-overlay"></div>
+    </div>
+
+    <main class="main-content-container">
+        <section class="story-layout">
+            
+            <div class="text-column">
+                <h1 class="main-title">NGUỒN GỐC</h1>
+                <h3 class="sub-title">CÂU CHUYỆN NÀY LÀ CỦA CHÚNG MÌNH</h3>
+                
+                <div class="description-text">
+                    <p>Cafe Hẻm Chill ra đời từ một ý tưởng giản dị nhưng đầy cảm hứng: tạo nên một không
+                       gian yên bình giữa lòng thành phố tấp nập, nơi mọi người có thể tạm gác lại những 
+                       bộn bề của cuộc sống. Xuất phát từ tình yêu với cà phê và niềm đam mê xây dựng một 
+                       nơi chốn thư giãn, quán ban đầu chỉ là một góc nhỏ nằm sâu trong con hẻm, với vài 
+                       bộ bàn ghế gỗ mộc mạc, ánh đèn vàng ấm áp và những bản nhạc nhẹ nhàng. Chính sự 
+                       đơn sơ ấy lại mang đến cảm giác gần gũi, thân thuộc, khiến bất kỳ ai ghé qua cũng 
+                       có thể tìm thấy sự bình yên cho riêng mình.</p>                    
+                    <p>Trải qua thời gian, Cafe Hẻm Chill dần trở thành điểm đến quen thuộc của những 
+                      người yêu thích không gian nhẹ nhàng và phong cách sống chậm. Không chỉ chú trọng 
+                      vào chất lượng đồ uống, quán còn mang đến một trải nghiệm “chill” đúng nghĩa, 
+                      nơi cảm xúc được thả lỏng và con người được kết nối. Mỗi góc nhỏ trong quán đều chứa 
+                      đựng sự chăm chút và câu chuyện riêng, góp phần tạo nên một nơi không chỉ để thưởng 
+                      thức cà phê mà còn để tận hưởng cuộc sống theo cách nhẹ nhàng nhất.</p>                    
+                    <p class="final-line"><strong>Cafe Hẻm Chill Là Của Chúng Minh.</strong></p>
+                </div>
+            </div>
+
+            <aside class="image-column">
+                <div class="image-box">
+                    <img src="ANH/dichvu.jpg" alt="Dịch vụ" class="story-image">
+                    <div class="image-overlay-gradient"></div>
+                    <div class="image-title">DỊCH VỤ</div>
+                </div>
+                
+                <div class="image-box">
+                    <img src="ANH/nghenghiep.jpg" alt="Nghề" class="story-image">
+                    <div class="image-overlay-gradient"></div>
+                    <div class="image-title">NGHỀ NGHIỆP</div>
+                </div>
+            </aside>
+
+        </section>
+    </main>
+  `;
+}
+
+/* DỊCH VỤ */
+function dichVu(){
+  history.pushState({page:"dichVu"}, "", "");
+
+  document.getElementById("content").innerHTML = `
+    <div class="top-banner-container">
+        <div class="banner-background"></div>
+        <div class="blur-overlay"></div>
+    </div>
+
+    <main class="main-content-container">
+        <section class="story-layout">
+            
+            <div class="text-column">
+                <h1 class="main-title">DỊCH VỤ</h1>
+                <h3 class="sub-title">DỊCH VỤ NÀY LÀ CỦA CHÚNG MÌNH</h3>
+                
+                <div class="description-text">
+                    <p>Cafe Hẻm Chill mang đến đa dạng các dịch vụ nhằm đáp ứng nhu cầu của khách hàng 
+                      trong từng khoảnh khắc khác nhau. Quán phục vụ nhiều loại đồ uống từ cà phê truyền 
+                      thống, trà, nước ép đến các món đá xay hiện đại, tất cả đều được pha chế cẩn thận từ 
+                      nguyên liệu chất lượng. Bên cạnh đó, không gian quán được thiết kế ấm cúng, yên tĩnh, 
+                      rất phù hợp để học tập, làm việc hoặc gặp gỡ bạn bè. Khách hàng đến đây không chỉ để 
+                      thưởng thức đồ uống mà còn để tận hưởng một không gian thư giãn, nhẹ nhàng đúng với 
+                      tinh thần “chill” mà quán hướng tới.</p>                    
+                    <p>Ngoài phục vụ tại chỗ, Cafe Hẻm Chill còn cung cấp dịch vụ mang đi và giao hàng 
+                      nhanh chóng, tiện lợi cho những khách hàng bận rộn. Quán cũng hỗ trợ đặt chỗ trước 
+                      cho nhóm bạn hoặc tổ chức những buổi gặp mặt nhỏ, sinh nhật hay hẹn hò. Đội ngũ nhân 
+                      viên thân thiện, nhiệt tình luôn sẵn sàng mang đến trải nghiệm tốt nhất cho khách hàng. 
+                      Chính sự kết hợp giữa chất lượng sản phẩm và dịch vụ chu đáo đã giúp Cafe Hẻm Chill trở
+                       thành điểm đến được nhiều người yêu thích.</p>                    
+                    <p class="final-line"><strong>Cafe Hẻm Chill Là Của Chúng Minh.</strong></p>
+                </div>
+            </div>
+
+            <aside class="image-column">
+                <div class="image-box">
+                    <img src="ANH/dichvu.jpg" alt="Dịch vụ" class="story-image">
+                    <div class="image-overlay-gradient"></div>
+                    <div class="image-title">DỊCH VỤ</div>
+                </div>
+                
+                <div class="image-box">
+                    <img src="ANH/nghenghiep.jpg" alt="Nghề" class="story-image">
+                    <div class="image-overlay-gradient"></div>
+                    <div class="image-title">NGHỀ NGHIỆP</div>
+                </div>
+            </aside>
+
+        </section>
+    </main>
+  `;
+}
+
+/* NGHỀ NGHIỆP */
+function ngheNghiep(){
+  history.pushState({page:"ngheNghiep"}, "", "");
+
+  document.getElementById("content").innerHTML = `
+    <div class="top-banner-container">
+        <div class="banner-background"></div>
+        <div class="blur-overlay"></div>
+    </div>
+
+    <main class="main-content-container">
+        <section class="story-layout">
+            
+            <div class="text-column">
+                <h1 class="main-title">NGHỀ NGHIỆP</h1>
+                <h3 class="sub-title">CƠ HỘI NÀY LÀ CỦA CHÚNG MÌNH</h3>
+                
+                <div class="description-text">
+                    <p>Chúng mình biết rằng để thành công, bạn muốn làm việc với những đồng nghiệp tuyệt vời,
+                       tận hưởng những khoảng thời gian đẹp nhất, hiệu quả nhất, thể hiện được tài năng, 
+                       đam mê của mình và được là chính mình nhất. Tại cộng đồng Hẻm của chúng mình, 
+                       bạn sẽ được truyền cảm hứng từ các cơ hội việc làm chúng mình có và trở thành 
+                       phiên bản tốt nhất của chính bản thân trong cộng đồng của chúng mình.</p>                    
+                    <p>Chúng mình hoàn toàn tin tưởng rằng nhiệm vụ của Hẻm là trao quyền cho bạn, 
+                      hỗ trợ bạn trong quá trình bạn tỏa sáng, tạo kiện tốt nhất để bạn nâng cấp kỹ năng 
+                      vốn có của bạn cũng như khai phá những tố chất tiềm ẩn để bạn chạm đến PHIÊN BẢN TỐT 
+                      NHẤT của bản thân. Cho dù bạn mới bắt đầu sự nghiệp hay đang là một chuyên gia có thật
+                       nhiều kinh nghiệm, tương lai của bạn đều có thể bắt đầu từ đây để hoàn thiện chính 
+                       mình trong hành trình chinh phục những thử thách đầy hoài bão.</p>                    
+                    <p class="final-line"><strong>Cafe Hẻm Chill Là Của Chúng Minh.</strong></p>
+                </div>
+            </div>
+
+            <aside class="image-column">
+                <div class="image-box">
+                    <img src="ANH/dichvu.jpg" alt="Dịch vụ" class="story-image">
+                    <div class="image-overlay-gradient"></div>
+                    <div class="image-title">DỊCH VỤ</div>
+                </div>
+                
+                <div class="image-box">
+                    <img src="ANH/nghenghiep.jpg" alt="Nghề" class="story-image">
+                    <div class="image-overlay-gradient"></div>
+                    <div class="image-title">NGHỀ NGHIỆP</div>
+                </div>
+            </aside>
+
+        </section>
+    </main>
+  `;
+}
+
+/* BACK BUTTON (←) */
+window.onpopstate = function(event){
+  if(!event.state || event.state.page === "home"){
+    loadHome();
+  }
+};
+
+/* LOAD FIRST TIME */
+history.replaceState({page:"home"}, "", "");
+loadHome();
+
+// Hàm mới giúp chuyển trang và cuộn đến đúng vị trí ngay lập tức
+function goToPage(targetId) {
+    // Chuyển hướng trình duyệt sang file chính và đính kèm ID mục tiêu
+    window.location.href = "BAOCAOLTW.html#" + targetId;
+}
+</script>
+
+</body>
+</html>

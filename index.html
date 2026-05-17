@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hẻm Chill Café</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#ffd6e0;
+}
+
+/* HEADER */
+
+header{
+position:sticky;
+top:0;
+left: 0;
+width: 100%;
+display:flex;
+align-items:center;
+padding:20px 20px;
+background:#fec1cf;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+justify-content:space-between;
+
+z-index: 1000;
+}
+
+.logo {
+  width: auto;
+  height: auto;
+  display: flex;
+  background: transparent;
+  font-size: 24px;
+  font-weight: bold;
+  align-items: center;
+  gap: 10px;
+  
+}
+.logo-img {
+  width: auto;
+  height: 100px;
+  object-fit: contain;
+
+}
+
+/* MENU */
+
+nav ul{
+list-style:none;
+display:flex;
+align-items: center;
+gap:20px;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+cursor:pointer;
+transition:0.3s;
+padding:10px 15px;
+border-radius:8px;
+display:block;
+}
+
+nav ul li a:hover{
+background:#ed7e98;
+color:#f7f7f7;
+}
+/*Sub menu*/
+.menu{
+list-style:none;
+display:flex;
+gap:20px;
+padding-left: 0;
+margin-left: 0;
+}
+
+.menu li{
+position:relative;
+}
+
+.submenu{
+position:absolute;
+top:100%;
+left:0;
+display:none;
+background:white;
+list-style:none;
+z-index: 1001;
+padding:0;
+min-width: 180px;
+}
+.submenu li a
+{
+  display:block;
+  text-align: left;
+  padding:10px 10px;
+  width: 100%;
+}
+
+.dropdown:hover .submenu{
+display:block;
+}
+/* GIAO HÀNG */
+.delivery-box{
+max-width:400px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.delivery-box input,
+.delivery-box select{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.delivery-box button{
+margin-top:10px;
+padding:12px;
+border:none;
+background:#ff6f91;
+color:white;
+border-radius:25px;
+cursor:pointer;
+}
+
+.delivery-box button:hover{
+background:#ff4f7a;
+}
+/* SECTION */
+
+.section{
+scroll-margin-top: 70px;
+display:none;
+padding:60px 20px;
+text-align:center;
+}
+
+.section.active{
+display:block;
+}
+
+/* HERO */
+
+.hero{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background-size:cover;
+background-position:center;
+color:white;
+position: relative;
+height: 100vh;
+overflow: hidden;
+width:100%;
+z-index: 1;
+}
+
+.hero h1{
+font-size:60px;
+}
+
+.hero p{
+margin-top:15px;
+}
+
+.hero button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+background:#ff6f91;
+color:white;
+border-radius:30px;
+cursor:pointer;
+}
+.hero::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+    z-index:1;
+}
+.slider{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.slide{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:1s;
+    z-index:0;
+}
+
+.slide.active{
+    opacity: 1;
+}
+
+.hero-content{
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* CARDS */
+
+.cards{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+width:220px;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card img{
+width:100%;
+height: 200px;
+object-fit: cover;
+border-radius:10px;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* MENU-ITEM*/
+
+.menu-items{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:40px;
+}
+
+.menu-item{
+background:white;
+width:220px;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.menu-item img{
+width:100%;
+height: 200px;
+object-fit: cover;
+border-radius:10px;
+}
+
+.menu-item:hover{
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:20px;
+background:#ff6f91;
+color:white;
+margin-top:40px;
+}
+
+/* Giao hàng */
+#delivery {
+    position: relative;
+    background: url("ANH/giaohang.png") no-repeat right center; 
+    background-size: 98%;
+    min-height: 100vh;
+
+    flex-direction: column;
+    align-items: center;  
+    justify-content: center;
+
+    padding-left: 0;       
+    text-align: center;         
+}
+
+#delivery.active {
+    display: flex;
+}
+#delivery h1,
+.delivery-box {
+    position: relative;
+    z-index: 2;
+}
+
+#delivery h1 {
+    color: black;
+    margin-bottom: 20px;
+}
+/* ===== CONTACT ===== */
+
+#contact{
+    padding:0;
+    background:#fff0f5;
+}
+
+/* BANNER */
+.contact-banner{
+    height:200px;
+    background: url("ANH/anhlienhe2.jpg") center 72% /cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.contact-banner::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: rgba(255, 111, 145, 0.5);
+}
+
+.contact-banner h1{
+    position:relative;
+    color:black;
+    font-size:32px;
+    letter-spacing:2px;
+    z-index:2;
+}
+
+/* CONTAINER */
+.contact-container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 30px;
+}
+
+/* INFO */
+.contact-info{
+    margin-bottom:30px;
+}
+#contact .contact-info{
+    text-align:left !important;   
+    max-width:1200px;
+    margin:0 auto;
+}
+.contact-image{
+    width:100%;
+}
+#contact .contact-info div:first-child{
+    margin-bottom:20px;
+}
+.contact-image img{
+    width:100%;      
+    height:400px;
+    object-fit:cover;
+    object-position: 90% 30%;
+    border-radius:20px;
+}
+#contact h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+#contact p{
+    font-size:16px;
+    margin:6px 0;
+}
+
+/* FORM */
+.contact-form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    max-width:500px;
+    margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+    padding:15px;
+    border-radius:30px;
+    border:2px solid #ffd1dc;
+    outline:none;
+    font-size:14px;
+}
+
+.contact-form textarea{
+    border-radius:20px;
+    height:120px;
+    resize:none;
+}
+.contact-form input:hover,
+.contact-form textarea:hover{
+    transform: translateY(-3px);   /* nhô lên */
+    box-shadow:0 8px 15px rgba(0,0,0,0.15);
+}
+/* BUTTON */
+.contact-form button{
+    padding:12px;
+    border:none;
+    background:#ff6f91;
+    color:white;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contact-form button:hover{
+    background:#ff4f7a;
+}
+/* cho form  */
+.contact-form{
+    position: relative;
+}
+
+/* icon trái */
+.icon-left{
+    position: absolute;
+    left: -400px;
+    top: 50%;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* icon phải */
+.icon-right{
+    position: absolute;
+    right: -400px;
+    top: 50%;
+    animation: float 3s ease-in-out infinite;
+}
+/* 🔥 animation */
+@keyframes float{
+    0%{
+        transform: translateY(-50%);
+    }
+    50%{
+        transform: translateY(calc(-50% - 10px));
+    }
+    100%{
+        transform: translateY(-50%);
+    }
+}
+
+
+#delivery {
+    position: relative;
+    padding-top: 80px; 
+}
+
+.cart-floating-btn {
+    position: absolute; 
+    top: 20px; 
+    right: 10%; 
+    background: #ff6f91;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 10;
+    transition: 0.3s;
+}
+.cart-floating-btn:hover { transform: scale(1.1); }
+#cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: white;
+    color: #ff6f91;
+    font-size: 12px;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ff6f91;
+}
+/*Footer chạy chữ*/
+.footer-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.footer-marquee p {
+  display: inline-block;
+  padding-left: 100%;
+  animation: chạy-chữ 12s linear infinite;
+}
+
+@keyframes chạy-chữ {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+  <img src="ANH/logo1.png" class="logo-img">
+  <span>Hẻm Chill Café</span>
+</div>
+
+<nav>
+<ul class="menu">
+  <li><a href="#home" onclick="showSection('home')">Trang chủ</a></li>
+
+  <li class="dropdown">
+    <a href="#menu" onclick="showSection('menu')">Thực đơn</a>
+    <ul class="submenu">
+      <li><a href="#coffee" onclick="showSection('coffee')">Cà phê</a></li>
+      <li><a href="#milktea" onclick="showSection('milktea')">Trà sữa</a></li>
+      <li><a href="#sinhto" onclick="showSection('sinhto')">Sinh tố</a></li>
+      <li><a href="#suachua" onclick="showSection('suachua')">Sữa chua</a></li>
+      <li><a href="#daxay" onclick="showSection('daxay')">Sữa chua đá xay</a></li>
+      <li><a href="#trahoaqua" onclick="showSection('trahoaqua')">Trà hoa quả</a></li>
+      <li><a href="#hottrend" onclick="showSection('hottrend')">Món hot trend</a></li>
+      <li><a href="#donong" onclick="showSection('donong')">Đồ uống nóng</a></li>
+      <li><a href="#doan" onclick="showSection('doan')">Đồ ăn</a></li>
+      <li><a href="#topping" onclick="showSection('topping')">Topping</a></li>
+    </ul>
+  </li>
+
+  <li><a href="gioithieu.html">Giới thiệu</a></li>
+  <li><a href="#delivery" onclick="showSection('delivery')">Giao hàng</a></li>
+
+  <li><a href="#contact" onclick="showSection('contact')">Liên hệ</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- TRANG CHỦ -->
+
+<section id="home" class="section active">
+
+<div class="hero">
+  <div class="slider">
+    <img src="ANH/trangchu2.png" class="slide active">
+    <img src="ANH/trangchu3.png" class="slide">
+    <img src="ANH/trangchu4.png" class="slide">
+  </div>
+
+<div class="hero-content">
+<h1>Hẻm Chill Café</h1>
+
+<p>Không gian cà phê nhẹ nhàng – nơi bạn thư giãn và tận hưởng những khoảnh khắc chill.</p>
+
+<button onclick="showSection('menu')">Xem thực đơn</button>
+</div>
+</div>
+
+</section>
+
+<!--Cà phê-->
+<section id="coffee" class="section">
+  <h1>CÀ PHÊ</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/caphedennau.jpg">
+      <h3>Cà phê đen-nâu</h3>
+      <p><b>20k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/caphemuoi.jpg">
+      <h3>Cà phê muối</h3>
+      <p><b>20k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/caphekemtrung.jpg">
+      <h3>Cà phê kem trứng</h3>
+      <p><b>25k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/caphebacxiu.jpg">
+      <h3>Cà phê bạc xỉu </h3>
+      <p><b>25k</b></p>
+    </div>
+      <div class="menu-item">
+      <img src="ANH/caphesuadua.jpg">
+      <h3>Cà phê sữa dừa</h3>
+      <p><b>30k</b></p>
+      </div>    
+  </div>
+</section>
+
+<!-- TRÀ SỮA -->
+<section id="milktea" class="section">
+  <h1>TRÀ SỮA</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/suatuoiduongden.jpg">
+      <h3>Sữa tươi trân châu đường đen</h3>
+      <p><b>30k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/duongdenkemtrung.jpg">
+      <h3>Sữa tươi trân châu đường đen kem trứng</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+       <img src="ANH/trasuatruyenthong.jpg">
+      <h3>Trà sữa truyền thống TCĐĐ</h3>
+      <p><b>25k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/trasuadau.jpg">
+      <h3>Trà sữa dâu</h3>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/trasuadaukem.jpg">
+      <h3>Trà sữa dâu kem </h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/trasuakhoaimon.jpg">
+      <h3>Trà sữa khoai môn</h3>
+      <p><b>25k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/khoaimonkemtrung.jpg">
+      <h3>Trà sữa khoai môn kem trứng</h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/trasuamatcha.jpg">
+      <h3>Trà sữa matcha</h3>
+      <p><b>25k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/matchacheese.jpg">
+      <h3>Trà sữa matcha kem cheese</h3>
+      <p><b>30k</b></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- SINH TỐ -->
+<section id="sinhto" class="section">
+  <h1>SINH TỐ</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/sinhtomangcau.jpg">
+      <h3>Sinh tố mãng cầu</h3>
+      <p><b>30k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/sinhtoxoai.jpg">
+      <h3>Sinh tố xoài</h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/sinhtobo.jpg">
+      <h3>Sinh tố bơ</h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/kembo.jpg">
+      <h3>Kem bơ</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/bogiaduanon.jpg">
+      <h3>Bơ già dừa non</h3>
+      <p><b>35k</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- SỮA CHUA -->
+<section id="suachua" class="section">
+  <h1>SỮA CHUA</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/suachuadanhda.jpg">
+      <h3>Sữa chua đánh đá</h3>
+      <p><b>30k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/suachuaxoaihoangkim.jpg">
+      <h3>Sữa chua xoài hoàng kim</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/suachuayenmach.jpg">
+      <h3>Sữa chua yến mạch</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/suachuaduongden.jpg">
+      <h3>Sữa chua trân châu đường đen</h3>
+      <p><b>35k</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ĐÁ XAY -->
+<section id="daxay" class="section">
+  <h1>SỮA CHUA ĐÁ XAY</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/cookievietquat.jpg">
+      <h3>Sữa chua cookie việt quất</h3>
+      <p><b>35k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/cookiedau.jpg">
+      <h3>Sữa chua cookie dâu</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/cookiexoai.jpg">
+      <h3>Sữa chua cookie xoài</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/suachuamuoi.jpg">
+      <h3>Sữa chua muối</h3>
+      <p><b>35k</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- TRÀ HOA QUẢ -->
+<section id="trahoaqua" class="section">
+  <h1>TRÀ HOA QUẢ</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/trachanhhoangkim.jpg">
+      <h3>Trà chanh hoàng kim</h3>
+      <p><b>25k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/trakimquat.jpg">
+      <h3>Trà chanh leo kim quất</h3>
+      <p><b>25k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/traxoaichanhleo.jpg">
+      <h3>Trà xoài chanh leo</h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/tranhietdoi.jpg">
+      <h3>Trà hoa quả nhiệt đới</h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/tramangcau.jpg">
+      <h3>Trà mãng cầu</h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/tradaooihong.jpg">
+      <h3>Trà đào ổi hồng</h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/tradaohawai.jpg">
+      <h3>Trà đào hawai</h3>
+      <p><b>30k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/tradaocamsa.jpg"> 
+      <h3>Trà đào cam sả</h3>
+      <p><b>30k</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- MÓN HOT TREND -->
+<section id="hottrend" class="section">
+  <h1>MÓN HOT TREND</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/matchalatte.jpg">
+      <h3>Matcha latte</h3>
+      <p><b>35k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/matchadua.jpg">
+      <h3>Matcha coconut</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/lattekhoaimon.jpg">
+      <h3>Khoai môn latte</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/trasenvang.jpg">
+      <h3>Trà sen vàng</h3>
+      <p><b>35k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/dauxanhrauma.jpg">
+      <h3>Rau má đậu xanh</h3>
+      <p><b>20k-30k</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ĐỒ UỐNG NÓNG -->
+<section id="donong" class="section">
+  <h1>ĐỒ UỐNG NÓNG</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/cacao.jpg">
+      <h3>Cacao</h3>
+      <p><b>25k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/tragung.jpg">
+      <h3>Trà gừng</h3>
+      <p><b>25k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/tradao.jpg">
+      <h3>Trà đào</h3>
+      <p><b>25k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/caphekemtrung.jpg">
+      <h3>Cafe kem trứng</h3>
+      <p><b>25k</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ĐỒ ĂN -->
+<section id="doan" class="section">
+  <h1>ĐỒ ĂN</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/huongduong.jpg">
+      <h3>Hạt hướng dương</h3>
+      <p>10k</p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/bongngo.jpg">
+      <h3>Bỏng ngô</h3>
+      <p><b>20k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/banhtrungmuoi.jpg">
+      <h3>Bánh trứng muối</h3>
+      <p><b>30k - 50k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/khoga.jpg">
+      <h3>Khô gà</h3>
+      <p><b>20k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/khobo.jpg">
+      <h3>Khô bò</h3>
+      <p><b>20k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/banhmi.jpg">
+      <h3>Bánh mì ngọt</h3>
+      <p><b>20k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/banhkem.jpg">
+      <h3>Bánh kem</h3>
+      <p><b>10k - 30k</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- TOPPING -->
+<section id="topping" class="section">
+  <h1>TOPPING</h1>
+  <div class="menu-items">
+    <div class="menu-item">
+      <img src="ANH/tranchautrang.jpg">
+      <h3>Trân châu trắng</h3>
+      <p><b>7k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/tranchauden.jpg">
+      <h3>Trân châu đen</h3>
+      <p><b>7k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/nhadam.jpg">
+      <h3>Nha đam</h3>
+      <p><b>7k</b></p>
+    </div>
+     <div class="menu-item">
+      <img src="ANH/pudding.jpg">
+      <h3>Pudding</h3>
+      <p><b>10k</b></p>
+    </div>
+    <div class="menu-item">
+      <img src="ANH/kemphu.jpg">
+      <h3>Kem phủ</h3>
+      <p><b>10k</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- THỰC ĐƠN -->
+
+<section id="menu" class="section">
+
+<h1> MENU BEST SELLER</h1>
+
+<div class="cards">
+
+<div class="card">
+<img src="ANH/caphemuoi.jpg">
+<h3>Cà phê muối</h3>
+<p><b> 25k - 30k</b></p>
+</div>
+
+<div class="card">
+<img src="ANH/suachuamuoi.jpg">
+<h3>Sữa chua muối</h3>
+<p><b> 35k</b></p>
+</div>
+<div class="card">
+<img src="ANH/suachuayenmach.jpg">
+<h3>Sữa chua yến mạch</h3>
+<p><b> 35k</b></p>
+</div>
+<div class="card">
+<img src="ANH/trasenvang.jpg">
+<h3>Trà sen vàng</h3>
+<p><b> 35k</b></p>
+</div>
+<div class="card">
+<img src="ANH/matchalatte.jpg">
+<h3>Matcha Latte</h3>
+<p><b> 35k</b></p>
+</div>
+<div class="card">
+<img src="ANH/lattekhoaimon.jpg">
+<h3>Khoai môn Latte</h3>
+<p><b> 35k</b></p>
+</div>
+<div class="card">
+<img src="ANH/matchadua.jpg">
+<h3>Matcha Coconut</h3>
+<p><b> 35k</b></p>
+</div>
+<div class="card">
+<img src="ANH/tramangcau.jpg">
+<h3>Trà mãng cầu</h3>
+<p><b> 30k</b></p>
+</div>
+<div class="card">
+<img src="ANH/trahoaqua.jpg">
+<h3>Trà hoa quả</h3>
+<p><b> 30k</b></p>
+</div>
+<div class="card">
+<img src="ANH/dauxanhrauma.jpg">
+<h3>Đậu xanh rau má</h3>
+<p><b> 20k - 30k</b></p>
+</div>
+<div class="card">
+<img src="ANH/suatuoiduongden.jpg">
+<h3>Sữa tươi đường đen</h3>
+<p><b> 30k</b></p>
+</div>
+<div class="card">
+<img src="ANH/suachuaxoai.jpg">
+<h3>Sữa chua xoài</h3>
+<p><b> 35k</b></p>
+</div>
+</div>
+
+</section>
+<!-- GIAO HÀNG-->
+ <section id="delivery" class="section">
+  <div class="cart-floating-btn" onclick="window.location.href='giohang.html'">
+    🛒 <span id="cart-count">0</span>
+</div>
+
+
+<h1>Đặt đồ uống giao tận nơi</h1>
+
+<div class="delivery-box">
+
+<label>Chọn món:</label>
+
+<input type="text" id="drink" list="drink-list" placeholder="Nhập tên đồ uống">
+
+<datalist id="drink-list">
+<option value="Cà phê muối ">
+<option value="Sữa chua muối ">
+<option value="Matcha Latte ">
+<option value="Trà sen vàng ">
+<option value="Sữa tươi đường đen ">
+<option value="Trà đào cam sả ">
+<option value="Bạc xỉu ">
+</datalist>
+
+<label>Topping (chọn nhiều):</label>
+<div id="topping-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; text-align: left; padding: 10px; background: #fff5f7; border-radius: 8px;">
+    <label><input type="checkbox" value="Trân châu trắng" data-price="7000"> Trân châu trắng (+7k)</label>
+    <label><input type="checkbox" value="Trân châu đen" data-price="7000"> Trân châu đen (+7k)</label>
+    <label><input type="checkbox" value="Nha đam" data-price="7000"> Nha đam (+7k)</label>
+    <label><input type="checkbox" value="Pudding" data-price="10000"> Pudding (+10k)</label>
+    <label><input type="checkbox" value="Kem phủ" data-price="10000"> Kem phủ (+10k)</label>
+</div>
+
+<label>Chọn size:</label>
+<select id="size">
+  <option value="S">Size S</option>
+  <option value="M">Size M (+5k)</option>
+  <option value="L">Size L (+10k)</option>
+</select>
+
+<label>Số lượng:</label>
+<input type="number" id="quantity" value="1" min="1">
+
+<label>Địa chỉ giao hàng:</label>
+<input type="text" id="address" placeholder="Nhập địa chỉ của bạn">
+
+<label>Số điện thoại:</label>
+<input type="text" id="phone" placeholder="Nhập số điện thoại">
+<p id="phone-error" style="color:red; font-size:13px; margin-top:5px;"></p>
+
+<label>Ghi chú:</label>
+<input type="text" id="note" placeholder="Ví dụ: ít đá, ít đường...">
+
+<button onclick="themVaoGio()">Thêm vào giỏ hàng</button>
+
+<p id="result" style="white-space: pre-line;"></p>
+
+</div>
+
+
+</section>
+
+
+
+<!-- GIỚI THIỆU -->
+
+<section id="about" class="section">
+
+<h1>Về Hẻm Chill</h1>
+
+<p>Hẻm Chill là quán cà phê mang phong cách trẻ trung, nhẹ nhàng với tông màu hồng nhạt.</p>
+
+<p>Nơi đây thích hợp để học tập, làm việc hoặc gặp gỡ bạn bè.</p>
+
+<p>Chúng tôi mang đến không gian thư giãn cùng những ly cà phê thơm ngon.</p>
+
+</section>
+
+
+<section id="contact" class="section">
+    <!-- BANNER -->
+    <div class="contact-banner">
+        <h1>LIÊN HỆ</h1>
+    </div>
+
+    <!-- NỘI DUNG -->
+    <div class="contact-container">
+
+        <!-- THÔNG TIN -->
+        <div class="contact-info">
+
+            <div>
+                <h2>Hẻm Chill Café</h2>
+                <p><b>📍 Địa chỉ:</b>BT 3.2 P. Nguyễn Xuân Khoát, Khu Ngoại giao đoàn, Xuân Đỉnh, Hà Nội</p>
+                <p><b>📞 Hotline:</b> 1800 8386</p>
+                <p><b>📧 Email:</b> hemchill.hn@gmail.com.vn</p>
+                <p><b>🕒 Giờ mở cửa:</b> 08:00 - 22:30</p>
+            </div>
+             <div class="contact-image">
+                <img src="ANH/anhlienhe.jpg">
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+       <div class="contact-form">
+
+    <div class="icon-left">
+        <img src="ANH/icon1.png" width="250">
+    </div>
+
+    <div class="icon-right">
+        <img src="ANH/icon.jpg" width="250">
+    </div>
+
+    <input type="text" id="ten" placeholder="Tên của bạn">
+    <input type="email" id="email" placeholder="Email của bạn">
+    <input type="text" id="sdt" placeholder="Số điện thoại của bạn">
+    <textarea id="noidung" placeholder="Nội dung"></textarea>
+
+    <button onclick="guithanhcong()">GỬI</button>
+            <p id="thongbao" style="color:green; margin-top:10px;"></p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+  <div class="footer-marquee">
+    <p>© 2026 Hẻm Chill Café - Không gian chill, đồ uống chất lượng, phục vụ tận tâm 💖 Giảm 10% cho đơn đầu tiên | ☎️ 1800 8386 | 📍 Hà Nội</p>
+  </div>
+</footer>
+
+
+<script>
+function guithanhcong(){
+    let ten = document.getElementById("ten").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let sdt = document.getElementById("sdt").value.trim();
+    let noidung = document.getElementById("noidung").value.trim();
+    let tb = document.getElementById("thongbao");
+
+    // kiểm tra rỗng
+    if(ten === "" || email === "" || sdt === "" || noidung === ""){
+        tb.style.color = "red";
+        tb.innerText = "❌ Vui lòng nhập đầy đủ thông tin!";
+        return;
+    }
+
+    // kiểm tra email đơn giản
+    if(!email.includes("@") || !email.includes(".")){
+        tb.style.color = "red";
+        tb.innerText = "❌ Email không hợp lệ!";
+        return;
+    }
+
+    // kiểm tra số điện thoại (chỉ số)
+    if(isNaN(sdt)){
+        tb.style.color = "red";
+        tb.innerText = "❌ Số điện thoại phải là số!";
+        return;
+    }
+
+    // nếu đúng hết
+    tb.style.color = "green";
+    tb.innerText = "✅ Đã gửi thành công!";
+
+    // xoá form
+    document.getElementById("ten").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("sdt").value = "";
+    document.getElementById("noidung").value = "";
+}
+  // Hàm chuyển trang section
+function showSection(id) {
+    let sections = document.querySelectorAll(".section");
+
+    sections.forEach(sec => {
+        sec.classList.remove("active");
+    });
+
+    let target = document.getElementById(id);
+    if (target) {
+        target.classList.add("active");
+    }
+}
+
+function themVaoGio() {
+    let mon = document.getElementById("drink").value.trim();
+    let size = document.getElementById("size").value;
+    let soluong = parseInt(document.getElementById("quantity").value);
+    let diachi = document.getElementById("address").value.trim(); 
+    let sdt = document.getElementById("phone").value.trim();
+    let note = document.getElementById("note").value || "Không có";
+
+    if (!mon) {
+        alert("Vui lòng chọn món!");
+        return;
+    }
+    let phoneError = document.getElementById("phone-error");
+phoneError.innerText = ""; // reset
+
+if (!sdt) {
+    phoneError.innerText = "❌ Vui lòng nhập số điện thoại";
+    return;
+}
+
+let checkSDT = /^[0-9]{10}$/;
+
+if (!checkSDT.test(sdt)) {
+    phoneError.innerText = "⚠️ Số điện thoại phải đủ 10 chữ số";
+    return;
+}
+
+    // 1. Tính giá món chính và Size (Dựa trên bảng giá cũ của bạn)
+    const bangGia = {
+        "Cà phê muối": 25000,
+        "Cà phê nâu":25000,
+        "Cà phê đen": 20000,
+        "Cà phê kem trứng": 25000,
+        "Cà phê bạc xỉu": 25000,
+        "Cà phê sữa dừa": 30000,
+        "Trà sen vàng": 35000,
+        "Matcha Latte": 35000,
+        "Sữa tươi trân châu đường đen": 30000,
+        "Sữa tươi trân châu đường đen kem trứng": 35000,
+        "Trà sữa truyền thống": 25000,
+        "Trà sữa dâu kem": 30000,
+        "Sinh tố mãng cầu": 30000,
+        "Sinh tố xoài": 30000,
+        "Sinh tố bơ": 30000,
+        "Kem bơ": 35000,
+        "Bơ già dừa non": 35000,
+        "Sữa chua đánh đá": 30000,
+        "Sữa chua xoài hoàng kim": 35000,
+        "Sữa chua yến mạch": 35000,
+        "Sữa chua trân châu đường đen": 35000,
+        "Sữa chua cookie việt quất": 35000,
+        "Sữa chua cookie dâu": 35000,
+        "Sữa chua cookie xoài": 35000,
+        "Sữa chua muối": 35000,
+        "Trà chanh hoàng kim": 25000,
+        "Trà chanh leo kim quất": 25000,
+        "Trà xoài chanh leo": 30000,
+        "Trà hoa quả nhiệt đới": 30000,
+        "Trà mãng cầu": 30000,
+
+        
+    };
+    let giaGoc = bangGia[mon] || 30000;
+    let phuPhiSize = (size === "M") ? 5000 : (size === "L" ? 10000 : 0);
+
+    // 2. Xử lý Topping
+    let dsTopping = [];
+    let tienTopping = 0;
+    let checkboxes = document.querySelectorAll('#topping-list input[type="checkbox"]:checked');
+    
+    checkboxes.forEach(cb => {
+        dsTopping.push(cb.value);
+        tienTopping += parseInt(cb.getAttribute('data-price'));
+    });
+
+    // 3. Tổng tiền 1 món = (Giá gốc + Size + Topping) * Số lượng
+    let tongTienMotMon = (giaGoc + phuPhiSize + tienTopping) * soluong;
+
+    let sanpham = {
+        mon: mon,
+        size: size,
+        topping: dsTopping.join(", ") || "Không có",
+        soluong: soluong,
+        note: note,
+        tong: tongTienMotMon
+    };
+
+    // 4. Lưu vào localStorage
+    let gioHang = JSON.parse(localStorage.getItem("gioHang")) || [];
+    gioHang.push(sanpham);
+    localStorage.setItem("gioHang", JSON.stringify(gioHang));
+
+    alert(`✅ Đã thêm ${mon} (+${dsTopping.length} topping) vào giỏ!`);
+
+    // --- RESET FORM ---
+    document.getElementById("drink").value = "";
+    document.getElementById("quantity").value = "1";
+    document.getElementById("note").value = "";
+    checkboxes.forEach(cb => cb.checked = false); // Bỏ chọn tất cả topping
+    
+    updateCartBadge();
+}
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function nextSlide() {
+    slides[index].classList.remove("active");
+
+    index++;
+    if (index >= slides.length) {
+        index = 0;
+    }
+
+    slides[index].classList.add("active");
+}
+
+// chạy mỗi 3 giây
+setInterval(nextSlide, 3000);
+
+function gioithieu() {
+  windown.location.href = "gioithieu.html";
+}
+
+function updateCartBadge() {
+    let gioHang = JSON.parse(localStorage.getItem("gioHang")) || [];
+    let totalItems = gioHang.reduce((sum, item) => sum + item.soluong, 0);
+    document.getElementById("cart-count").innerText = totalItems;
+}
+
+// Gọi hàm này ngay khi trang vừa load để hiện số lượng món đang có sẵn trong giỏ
+updateCartBadge();
+
+// Tự động mở đúng section khi load trang có #id
+window.onload = function () {
+    let hash = window.location.hash.substring(1); // lấy phần sau #
+    if (hash) {
+        showSection(hash);
+    }
+};
+</script>
+
+</body>
+</html>
